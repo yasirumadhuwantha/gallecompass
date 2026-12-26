@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%favicon.svg" />
+    <meta name="theme-color" content="#0A1417" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('galle-compass-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.dataset.theme = t;
+          } else {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+    <title>Galle Compass — Heritage, Stays &amp; Coast</title>
+    <meta
+      name="description"
+      content="Curated visitor guide to Galle and UNESCO Galle Fort featuring boutique stays, heritage landmarks, beaches, coastal dining, interactive maps, and visitor enquiries."
+    />
+    <meta property="og:title" content="Galle Compass — Heritage, Stays &amp; Coast" />
+    <meta
+      property="og:description"
+      content="Curated boutique stays, heritage walks, golden beaches, and southern kitchens across Galle."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

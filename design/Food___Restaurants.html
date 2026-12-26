@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food &amp; Restaurants — Galle Port &amp; Fort</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2d1517d5e49ccc86===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#042F2E',
+        'secondary': '#9A4D2A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FDE8DC',
+        'on-secondary-container': '#4A1D0B',
+        'accent': '#D95D39',
+        'accent-text': '#A83B1C',
+        'accent-container': '#FFEAE4',
+        'on-accent-container': '#5C1B0D',
+        'surface': '#F3F5F2',
+        'surface-card': '#FFFFFF',
+        'surface-container-low': '#F8FAF7',
+        'surface-container': '#E4EAE5',
+        'on-surface': '#18201E',
+        'on-surface-variant': '#475450',
+        'outline': '#64746F',
+        'outline-variant': '#CBD5D0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Floating Pill Top Navigation -->
+  <header class="sticky top-0 z-40 py-gutter-sm px-gutter-md md:px-gutter-lg lg:px-gutter-xl bg-surface/90 backdrop-blur-md">
+    <div class="max-w-[1280px] mx-auto rounded-full bg-surface-card border border-outline-variant px-gutter-md md:px-gutter-lg py-gutter-xs flex items-center justify-between gap-gutter-md">
+      <a href="../galle-home/Home-copy-c0cba5.html" class="inline-flex items-center gap-gutter-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full">
+        <span class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-primary text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Galle Port &amp; Fort</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+        <a href="../galle-home/Home-copy-c0cba5.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors">Home</a>
+        <a href="../galle-hotels/HotelsAndStays-copy-8f38e9.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors">Stays</a>
+        <a href="../galle-attractions/LocationsAndAttractions-copy-18137c.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors">Attractions</a>
+        <a href="../galle-dining/FoodAndRestaurants-copy-582cfb.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg">Dining</a>
+        <a href="../galle-contact/ContactAndEnquiry-copy-50784e.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../galle-home/Home-copy-c0cba5.html#coastal-map" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">map</span>
+          <span>Port Map</span>
+        </a>
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-container-low text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden md:hidden max-w-[1280px] mx-auto mt-gutter-xs rounded-lg bg-surface-card border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+      <a href="../galle-home/Home-copy-c0cba5.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg">Home</a>
+      <a href="../galle-hotels/HotelsAndStays-copy-8f38e9.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg">Hotels &amp; Stays</a>
+      <a href="../galle-attractions/LocationsAndAttractions-copy-18137c.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg">Locations &amp; Attractions</a>
+      <a href="../galle-dining/FoodAndRestaurants-copy-582cfb.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg">Food &amp; Restaurants</a>
+      <a href="../galle-contact/ContactAndEnquiry-copy-50784e.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg">Contact &amp; Enquiry</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Compact Header & Filters -->
+    <section class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl pt-gutter-sm">
+      <div class="rounded-xl bg-surface-card border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Food &amp; Restaurants</h1>
+          <span id="food-count" class="font-label text-label-sm text-on-surface-variant tabular-nums">Showing 4 dining spots</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <select id="food-cuisine" aria-label="Filter by cuisine" class="w-full min-h-[44px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+            <option value="all">All cuisines</option>
+            <option value="srilankan">Sri Lankan Seafood</option>
+            <option value="cafe">Café &amp; Bakery</option>
+            <option value="street">Street Food</option>
+          </select>
+          <select id="food-price" aria-label="Filter by price range" class="w-full min-h-[44px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+            <option value="all">All prices</option>
+            <option value="low">$ · Casual</option>
+            <option value="mid">$$ · Mid-range</option>
+            <option value="high">$$$ · Fine dining</option>
+          </select>
+          <select id="food-hours" aria-label="Filter by opening hours" class="w-full min-h-[44px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+            <option value="all">Any time</option>
+            <option value="morning">Morning (07:30+)</option>
+            <option value="lunch">Lunch &amp; Dinner</option>
+            <option value="evening">Evening / Sunset</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Dietary tags">
+          <button type="button" data-diet="vegetarian" aria-pressed="false" class="diet-chip inline-flex items-center min-h-[40px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">Vegetarian</button>
+          <button type="button" data-diet="halal" aria-pressed="false" class="diet-chip inline-flex items-center min-h-[40px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">Halal</button>
+          <button type="button" data-diet="vegan" aria-pressed="false" class="diet-chip inline-flex items-center min-h-[40px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">Vegan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dining Grid -->
+    <section class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl pt-gutter-lg">
+      <div id="food-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+        <article class="food-card flex flex-col h-full bg-surface-card border border-outline-variant rounded-lg overflow-hidden hover:border-primary transition-colors" data-cuisine="srilankan" data-price="mid" data-hours="lunch" data-diet="vegetarian,halal">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV6OMJ-p2PswtQ7ptlD1Rx9f-XUCGSaNK9QmNQpWNkM6_d-Wv_s_X-RrZLAW-aKrCfTXVzJY9NVb4Qr6vwgH-5DluXG0sSofjs-TCBPPoGusa78WHjt_dls54FMq16j6iHeSsD5lDURDfJAWm_0fP2QrxyvIMlB_CyMzmjwZXYctU0bzzvoCksP7DRhREJFFBKcrzWrzpo4iRv2NR2qtZuZitJ_s7oT0rh0pQrzgfVSBuqC6dqrFgFpg" alt="Sri Lankan lagoon crab curry in clay pot" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="d9d73460aa5bfd5b===../../images/food_crab_curry.jpg">
+          <div class="flex flex-col flex-1 justify-between p-gutter-md gap-gutter-sm">
+            <div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Bastion Kitchen</h2>
+                <span class="font-label text-label-lg text-on-surface tabular-nums">$$</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Lagoon Crab Curry · Vegetarian &amp; Halal</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">11:30–22:30</span>
+              <a href="../galle-detail/ListingDetail-copy-7039da.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-accent-text">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card flex flex-col h-full bg-surface-card border border-outline-variant rounded-lg overflow-hidden hover:border-primary transition-colors" data-cuisine="cafe" data-price="low" data-hours="morning" data-diet="vegetarian,vegan">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9qmdlfcRkKGc6q9NkuTWQ1gfNkrGguyzxg8MhGQxXVhdS_9Yol4FqdTwh1LpIr-h37O8eTW91PG8DvMNLV52YwHTInCzfrNG_BxIOCoe8AYBqs-owlN6luD8FGS93VIU_hKNNqL9q5ZDrdTSyX58A2DKImYm4PKas0oGCajt6ibwkSsT5rvj0wha6Xm99jZjUac_remmNMXYRzJ7E8Lb3_b2P9UKpFqSEnpiU-5kBXnMIhp15Td-nLRoC" alt="Crispy egg hopper with sambol and Ceylon tea" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="39af6f57f8565ee9===../../images/food_cafe_hoppers.jpg">
+          <div class="flex flex-col flex-1 justify-between p-gutter-md gap-gutter-sm">
+            <div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Pedlar&#39;s Verandah Café</h2>
+                <span class="font-label text-label-lg text-on-surface tabular-nums">$</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Coconut Egg Hoppers · Vegetarian &amp; Vegan</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">07:30–19:00</span>
+              <a href="../galle-detail/ListingDetail-copy-7039da.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-accent-text">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card flex flex-col h-full bg-surface-card border border-outline-variant rounded-lg overflow-hidden hover:border-primary transition-colors" data-cuisine="street" data-price="low" data-hours="evening" data-diet="vegetarian,halal">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWU4MKMfFVSpoxgAY4T4gxdZx4tCVKX1lR63wACgLjJ7RGKVo-yB9U1d-dNfQpG6Nqbv0izcQz77EibGVnboo4kdGgB_KNP1petFCSAOkXUZBtJ6Ua1AUxeX_tJpJXidlrt3Hy-KijbBIrtV8FWh8Q1ySlBEAwB6SKAwLTNpHqBJPF9_5383b2wiGfUS6_8BnP_ZEq3LSkzBWziuzdzmReBgrXje6WPUOTuPtg-XdVhUeFrR5fHo8mgQc" alt="Crispy spiced prawn vade on banana leaf" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="f16a412038ad0d18===../../images/food_street_isso.jpg">
+          <div class="flex flex-col flex-1 justify-between p-gutter-md gap-gutter-sm">
+            <div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Flag Rock Street Carts</h2>
+                <span class="font-label text-label-lg text-on-surface tabular-nums">$</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Isso Vade &amp; Chili · Halal &amp; Vegetarian</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">15:30–20:30</span>
+              <a href="../galle-detail/ListingDetail-copy-7039da.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-accent-text">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card flex flex-col h-full bg-surface-card border border-outline-variant rounded-lg overflow-hidden hover:border-primary transition-colors" data-cuisine="srilankan" data-price="high" data-hours="lunch" data-diet="vegetarian,vegan,halal">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCfxjricNgydq4mpsYS1UfttgVc2dWNAgAFEqreJf5CAr4NEhE0hj36bFXLXJTFRAEYOWvjbNb2PyipTMkzmTswQt3rWr16wmuaAQBOc1qhl8RDzzlfH0kC92rQMLQhfrb9rswUz6kt_p-334GHnX2AYXaLpT7bMTTz7S5zQoE8s6SUdq2nosH-AgrDbOyHN7t3-PVjr8mrhIctwNs05yJBWIrUU_JjUAfyY-enQ0XznLBUBLSQ7zp12g" alt="Colonial dining verandah serving coastal tasting menus" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="6e2cf62466057bae===../../images/hotel_amangalla.jpg">
+          <div class="flex flex-col flex-1 justify-between p-gutter-md gap-gutter-sm">
+            <div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Church Street Dining Room</h2>
+                <span class="font-label text-label-lg text-on-surface tabular-nums">$$$</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Spice-Route Rice &amp; Curry · Veg, Vegan, Halal</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">12:00–22:00</span>
+              <a href="../galle-detail/ListingDetail-copy-7039da.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-accent-text">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div id="food-empty" hidden class="p-gutter-xl bg-surface-card border border-outline-variant rounded-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">no_meals</span>
+        <h2 class="font-headline text-headline-md text-on-surface">No dining spots match those filters</h2>
+        <button id="food-reset-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg">Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-primary text-on-primary mt-section rounded-t-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
+        <span class="font-headline text-title-lg">Galle Port &amp; Fort</span>
+      </div>
+      <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-xs">
+        <a href="../galle-hotels/HotelsAndStays-copy-8f38e9.html" class="font-body text-body-md hover:underline min-h-[44px] inline-flex items-center">Stays</a>
+        <a href="../galle-attractions/LocationsAndAttractions-copy-18137c.html" class="font-body text-body-md hover:underline min-h-[44px] inline-flex items-center">Attractions</a>
+        <a href="../galle-dining/FoodAndRestaurants-copy-582cfb.html" class="font-body text-body-md hover:underline min-h-[44px] inline-flex items-center">Dining</a>
+        <a href="../galle-contact/ContactAndEnquiry-copy-50784e.html" class="font-body text-body-md hover:underline min-h-[44px] inline-flex items-center">Contact</a>
+      </div>
+      <span class="font-mono text-mono-sm opacity-90 tabular-nums">VHF Ch 16 · +94 91 223 4810</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var cuisineEl = document.getElementById('food-cuisine');
+      var priceEl = document.getElementById('food-price');
+      var hoursEl = document.getElementById('food-hours');
+      var dietChips = document.querySelectorAll('.diet-chip');
+      var cards = document.querySelectorAll('.food-card');
+      var countEl = document.getElementById('food-count');
+      var emptyEl = document.getElementById('food-empty');
+      var gridEl = document.getElementById('food-grid');
+      var resetBtn = document.getElementById('food-reset-btn');
+      var activeDiets = [];
+
+      function filterFood() {
+        var c = cuisineEl.value;
+        var p = priceEl.value;
+        var h = hoursEl.value;
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var cc = card.getAttribute('data-cuisine');
+          var cp = card.getAttribute('data-price');
+          var ch = card.getAttribute('data-hours');
+          var cd = (card.getAttribute('data-diet') || '').split(',');
+
+          var show = (c === 'all' || cc === c) && (p === 'all' || cp === p) && (h === 'all' || ch === h) && activeDiets.every(function (d) { return cd.indexOf(d) !== -1; });
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        countEl.textContent = 'Showing ' + visible + (visible === 1 ? ' dining spot' : ' dining spots');
+        if (visible === 0) {
+          gridEl.classList.add('hidden');
+          emptyEl.removeAttribute('hidden');
+        } else {
+          gridEl.classList.remove('hidden');
+          emptyEl.setAttribute('hidden', '');
+        }
+      }
+
+      dietChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var d = chip.getAttribute('data-diet');
+          var idx = activeDiets.indexOf(d);
+          var pressed = idx === -1;
+          if (pressed) activeDiets.push(d);
+          else activeDiets.splice(idx, 1);
+
+          chip.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+          chip.classList.toggle('bg-primary', pressed);
+          chip.classList.toggle('text-on-primary', pressed);
+          chip.classList.toggle('border-primary', pressed);
+          chip.classList.toggle('bg-surface', !pressed);
+          chip.classList.toggle('text-on-surface', !pressed);
+          chip.classList.toggle('border-outline-variant', !pressed);
+          filterFood();
+        });
+      });
+
+      cuisineEl.addEventListener('change', filterFood);
+      priceEl.addEventListener('change', filterFood);
+      hoursEl.addEventListener('change', filterFood);
+
+      resetBtn.addEventListener('click', function () {
+        cuisineEl.value = 'all';
+        priceEl.value = 'all';
+        hoursEl.value = 'all';
+        activeDiets = [];
+        dietChips.forEach(function (chip) {
+          chip.setAttribute('aria-pressed', 'false');
+          chip.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+          chip.classList.add('bg-surface', 'text-on-surface', 'border-outline-variant');
+        });
+        filterFood();
+      });
+    })();
+  </script>
+
+
+</body></html>

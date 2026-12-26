@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotels &amp; Stays — Galle Port &amp; Fort</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2d1517d5e49ccc86===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#042F2E',
+        'secondary': '#9A4D2A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FDE8DC',
+        'on-secondary-container': '#4A1D0B',
+        'accent': '#D95D39',
+        'accent-text': '#A83B1C',
+        'accent-container': '#FFEAE4',
+        'on-accent-container': '#5C1B0D',
+        'surface': '#F3F5F2',
+        'surface-card': '#FFFFFF',
+        'surface-container-low': '#F8FAF7',
+        'surface-container': '#E4EAE5',
+        'on-surface': '#18201E',
+        'on-surface-variant': '#475450',
+        'outline': '#64746F',
+        'outline-variant': '#CBD5D0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Floating Pill Top Navigation -->
+  <header class="sticky top-0 z-40 py-gutter-sm px-gutter-md md:px-gutter-lg lg:px-gutter-xl bg-surface/90 backdrop-blur-md">
+    <div class="max-w-[1280px] mx-auto rounded-full bg-surface-card border border-outline-variant px-gutter-md md:px-gutter-lg py-gutter-xs flex items-center justify-between gap-gutter-md">
+      <a href="../galle-home/Home-copy-c0cba5.html" class="inline-flex items-center gap-gutter-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full">
+        <span class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-primary text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Galle Port &amp; Fort</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+        <a href="../galle-home/Home-copy-c0cba5.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Home</a>
+        <a href="../galle-hotels/HotelsAndStays-copy-8f38e9.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Stays</a>
+        <a href="../galle-attractions/LocationsAndAttractions-copy-18137c.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Attractions</a>
+        <a href="../galle-dining/FoodAndRestaurants-copy-582cfb.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Dining</a>
+        <a href="../galle-contact/ContactAndEnquiry-copy-50784e.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../galle-home/Home-copy-c0cba5.html#coastal-map" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">map</span>
+          <span>Port Map</span>
+        </a>
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-container-low text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden md:hidden max-w-[1280px] mx-auto mt-gutter-xs rounded-lg bg-surface-card border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+      <a href="../galle-home/Home-copy-c0cba5.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg">Home</a>
+      <a href="../galle-hotels/HotelsAndStays-copy-8f38e9.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg">Hotels &amp; Stays</a>
+      <a href="../galle-attractions/LocationsAndAttractions-copy-18137c.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg">Locations &amp; Attractions</a>
+      <a href="../galle-dining/FoodAndRestaurants-copy-582cfb.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg">Food &amp; Restaurants</a>
+      <a href="../galle-contact/ContactAndEnquiry-copy-50784e.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-lg">Contact &amp; Enquiry</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Compact Header & Filters -->
+    <section class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl pt-gutter-sm">
+      <div class="rounded-xl bg-surface-card border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Hotels &amp; Stays</h1>
+          <span id="stays-count" class="font-label text-label-sm text-on-surface-variant tabular-nums">Showing 4 stays</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <div class="md:col-span-6 relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="stay-search" type="search" aria-label="Search by property name" placeholder="Search stays..." class="w-full min-h-[44px] pl-[44px] pr-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-body text-body-md placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+          <div class="md:col-span-3">
+            <select id="stay-star-filter" aria-label="Filter by star rating" class="w-full min-h-[44px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+              <option value="all">All ratings</option>
+              <option value="5">5-star heritage</option>
+              <option value="4">4-star boutique</option>
+              <option value="3">3-star coastal</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="stay-price-filter" aria-label="Filter by price tier" class="w-full min-h-[44px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+              <option value="all">All prices</option>
+              <option value="mid">Mid ($80–$150)</option>
+              <option value="boutique">Boutique ($150–$300)</option>
+              <option value="luxury">Luxury ($300+)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by facilities">
+          <button type="button" data-facility="pool" aria-pressed="false" class="facility-chip inline-flex items-center min-h-[40px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Pool</button>
+          <button type="button" data-facility="wifi" aria-pressed="false" class="facility-chip inline-flex items-center min-h-[40px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Wi-Fi</button>
+          <button type="button" data-facility="transfer" aria-pressed="false" class="facility-chip inline-flex items-center min-h-[40px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Port shuttle</button>
+          <button type="button" data-facility="beach" aria-pressed="false" class="facility-chip inline-flex items-center min-h-[40px] px-gutter-md rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Beach access</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listings Grid -->
+    <section class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl pt-gutter-lg">
+      <div id="stays-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+        <article class="stay-card flex flex-col h-full bg-surface-card border border-outline-variant rounded-lg overflow-hidden hover:border-primary transition-colors" data-name="fort printers heritage" data-stars="4" data-tier="boutique" data-facilities="pool,wifi,transfer">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHu5GrVN9ItL0gyzppgXBkvCTWGT2E-i-27Xv4aWE-GBV5bwQygN0UPQKBaK5prQi2zJNfxgLrdL36lqImdGxvzh2WQTY37i5l4JZKc1V4Jv5NKjMdp7Ix3OvE0iUM1F-4-OWC_8d_ie1uzC2ApCWqXai-3uqKIpiNgTi_kAD31ctXeeEy5p_6vresNqzrtxrf1gQGpgQ7pMry1AWz6nWfrX9thoZDpM0-j7FFsF0Iqn8zysle-fmzejZxszE" alt="Courtyard pool at Fort Printers Heritage" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="fd8d27c11d697b5e===../../images/hotel_fort_printers.jpg">
+          <div class="flex flex-col flex-1 justify-between p-gutter-md gap-gutter-sm">
+            <div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Fort Printers Heritage</h2>
+                <span class="font-label text-label-lg text-accent-text tabular-nums">4.8 ★</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Pedlar St · 10 min walk · Pool, Wi-Fi, Shuttle</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-lg text-on-surface tabular-nums">$165–$240 / night</span>
+              <a href="../galle-detail/ListingDetail-copy-7039da.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-accent-text">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="stay-card flex flex-col h-full bg-surface-card border border-outline-variant rounded-lg overflow-hidden hover:border-primary transition-colors" data-name="amangalla verandah" data-stars="5" data-tier="luxury" data-facilities="pool,wifi,transfer">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCfxjricNgydq4mpsYS1UfttgVc2dWNAgAFEqreJf5CAr4NEhE0hj36bFXLXJTFRAEYOWvjbNb2PyipTMkzmTswQt3rWr16wmuaAQBOc1qhl8RDzzlfH0kC92rQMLQhfrb9rswUz6kt_p-334GHnX2AYXaLpT7bMTTz7S5zQoE8s6SUdq2nosH-AgrDbOyHN7t3-PVjr8mrhIctwNs05yJBWIrUU_JjUAfyY-enQ0XznLBUBLSQ7zp12g" alt="Colonial verandah at Amangalla" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="6e2cf62466057bae===../../images/hotel_amangalla.jpg">
+          <div class="flex flex-col flex-1 justify-between p-gutter-md gap-gutter-sm">
+            <div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Amangalla Verandah</h2>
+                <span class="font-label text-label-lg text-accent-text tabular-nums">4.9 ★</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Church St · 8 min walk · Pool, Spa, Shuttle</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-lg text-on-surface tabular-nums">$520–$780 / night</span>
+              <a href="../galle-detail/ListingDetail-copy-7039da.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-accent-text">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="stay-card flex flex-col h-full bg-surface-card border border-outline-variant rounded-lg overflow-hidden hover:border-primary transition-colors" data-name="thaproban cove house unawatuna" data-stars="3" data-tier="mid" data-facilities="wifi,beach">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKXj9md9XSgywltKIkdffHwW9ly-x7wdTnXB2YUgKJ1XxlXJI_QV6e1BlXmC3mUXUI1wDQ9j2LdoxbXSpOePx_i8bkNmcPdaDCXhmdfbRBVig2AzugBMJkr0_4ZKoAbrIY6ZLIWv0oUNn343aBuXYNZxGlW8mL8cTPYR1s_85DBI2TJsUBpKUn2aEO-ZkuQL7VKkwhQ7SstD7bD1hNjqX73npKZ4yR9eSTdcRjJNiFb9pwQu2GlCaiN8_yhg" alt="Oceanfront terrace overlooking Unawatuna Bay" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="e409ad5e9f8ec1a9===../../images/hotel_unawatuna_bay.jpg">
+          <div class="flex flex-col flex-1 justify-between p-gutter-md gap-gutter-sm">
+            <div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Thaproban Cove House</h2>
+                <span class="font-label text-label-lg text-accent-text tabular-nums">4.5 ★</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Unawatuna Bay · 15 min drive · Beach, Wi-Fi</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-lg text-on-surface tabular-nums">$95–$145 / night</span>
+              <a href="../galle-detail/ListingDetail-copy-7039da.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-accent-text">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="stay-card flex flex-col h-full bg-surface-card border border-outline-variant rounded-lg overflow-hidden hover:border-primary transition-colors" data-name="rampart bastion inn" data-stars="4" data-tier="boutique" data-facilities="wifi,transfer">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNXhn8ZuTW1LzXhjE1uQyhJ7e9Oc0hpxQX60DmruBjFX9jou7r_AaVxe5jUVQd1VdFE4hwWtW_z1naHV_nRxkaRE8f1TBP5lpMl-36mT8WBjUaRyCuhR49XrqL8sbCK0GLU9Vctb5Ia_-4d_Nsj9AV8pcEJvapzkbDOYRezaAg9sxs5NCG8dO8fn1YjJiGKsTj_Kv7jcsQJvh-96qQkcIYpDFhkwdaoSZ4EEWl9P-CNoJqMIoEyO6--0-fF-uXeg" alt="View of Galle Fort lighthouse from Rampart Bastion Inn" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="ce8cc8ed109f7560===../../images/galle_hero_lighthouse.jpg">
+          <div class="flex flex-col flex-1 justify-between p-gutter-md gap-gutter-sm">
+            <div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Rampart Bastion Inn</h2>
+                <span class="font-label text-label-lg text-accent-text tabular-nums">4.7 ★</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Rampart St · 11 min walk · Wi-Fi, Shuttle</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-lg text-on-surface tabular-nums">$155–$210 / night</span>
+              <a href="../galle-detail/ListingDetail-copy-7039da.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-accent-text">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Non-blocking Empty State -->
+      <div id="stays-empty" hidden class="p-gutter-xl bg-surface-card border border-outline-variant rounded-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">hotel_class</span>
+        <h2 class="font-headline text-headline-md text-on-surface">No stays match those filters</h2>
+        <button id="stays-reset-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg">Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-primary text-on-primary mt-section rounded-t-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
+        <span class="font-headline text-title-lg">Galle Port &amp; Fort</span>
+      </div>
+      <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-xs">
+        <a href="../galle-hotels/HotelsAndStays-copy-8f38e9.html" class="font-body text-body-md hover:underline min-h-[44px] inline-flex items-center">Stays</a>
+        <a href="../galle-attractions/LocationsAndAttractions-copy-18137c.html" class="font-body text-body-md hover:underline min-h-[44px] inline-flex items-center">Attractions</a>
+        <a href="../galle-dining/FoodAndRestaurants-copy-582cfb.html" class="font-body text-body-md hover:underline min-h-[44px] inline-flex items-center">Dining</a>
+        <a href="../galle-contact/ContactAndEnquiry-copy-50784e.html" class="font-body text-body-md hover:underline min-h-[44px] inline-flex items-center">Contact</a>
+      </div>
+      <span class="font-mono text-mono-sm opacity-90 tabular-nums">VHF Ch 16 · +94 91 223 4810</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var searchInput = document.getElementById('stay-search');
+      var starSelect = document.getElementById('stay-star-filter');
+      var priceSelect = document.getElementById('stay-price-filter');
+      var chips = document.querySelectorAll('.facility-chip');
+      var cards = document.querySelectorAll('.stay-card');
+      var countEl = document.getElementById('stays-count');
+      var emptyEl = document.getElementById('stays-empty');
+      var gridEl = document.getElementById('stays-grid');
+      var resetBtn = document.getElementById('stays-reset-btn');
+      var activeFacilities = [];
+
+      function filterStays() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var star = starSelect.value;
+        var tier = priceSelect.value;
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var name = card.getAttribute('data-name') || '';
+          var cStar = card.getAttribute('data-stars') || '';
+          var cTier = card.getAttribute('data-tier') || '';
+          var cFac = (card.getAttribute('data-facilities') || '').split(',');
+
+          var show = (!q || name.indexOf(q) !== -1) &&
+                     (star === 'all' || cStar === star) &&
+                     (tier === 'all' || cTier === tier) &&
+                     activeFacilities.every(function (f) { return cFac.indexOf(f) !== -1; });
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        countEl.textContent = 'Showing ' + visible + (visible === 1 ? ' stay' : ' stays');
+        if (visible === 0) {
+          gridEl.classList.add('hidden');
+          emptyEl.removeAttribute('hidden');
+        } else {
+          gridEl.classList.remove('hidden');
+          emptyEl.setAttribute('hidden', '');
+        }
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var fac = chip.getAttribute('data-facility');
+          var idx = activeFacilities.indexOf(fac);
+          var pressed = idx === -1;
+          if (pressed) activeFacilities.push(fac);
+          else activeFacilities.splice(idx, 1);
+
+          chip.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+          chip.classList.toggle('bg-primary', pressed);
+          chip.classList.toggle('text-on-primary', pressed);
+          chip.classList.toggle('border-primary', pressed);
+          chip.classList.toggle('bg-surface', !pressed);
+          chip.classList.toggle('text-on-surface', !pressed);
+          chip.classList.toggle('border-outline-variant', !pressed);
+          filterStays();
+        });
+      });
+
+      searchInput.addEventListener('input', filterStays);
+      starSelect.addEventListener('change', filterStays);
+      priceSelect.addEventListener('change', filterStays);
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          starSelect.value = 'all';
+          priceSelect.value = 'all';
+          activeFacilities = [];
+          chips.forEach(function (chip) {
+            chip.setAttribute('aria-pressed', 'false');
+            chip.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+            chip.classList.add('bg-surface', 'text-on-surface', 'border-outline-variant');
+          });
+          filterStays();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

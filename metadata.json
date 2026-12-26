@@ -1,0 +1,6 @@
+{
+  "name": "Galle Compass — Heritage, Stays & Coast",
+  "description": "Curated visitor guide to Galle and UNESCO Galle Fort featuring boutique stays, heritage landmarks, beaches, coastal dining, interactive maps, and visitor enquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
