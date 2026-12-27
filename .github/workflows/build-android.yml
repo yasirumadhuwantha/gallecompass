@@ -36,8 +36,11 @@ jobs:
       - name: Build mobile web bundle
         run: npx vite build --mode mobile
 
-      - name: Sync Capacitor Android assets
-        run: npx cap copy android
+      - name: Copy mobile web bundle to Android assets
+        run: |
+          rm -rf android/app/src/main/assets/public
+          cp -r dist-mobile android/app/src/main/assets/public
+          cp capacitor.config.json android/app/src/main/assets/capacitor.config.json
 
       - name: Build Debug APK
         working-directory: android
