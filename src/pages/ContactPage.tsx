@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Check, CheckCircle2, Copy, Info, Mail, Send } from 'lucide-react';
+import { AlertCircle, Check, CheckCircle2, Copy, Mail, Send } from 'lucide-react';
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvkrdlgo';
 
 interface ContactPageProps {
   prefillTopic?: string;
@@ -26,6 +28,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     prefillSubject ? `Hello, I would like to enquire about ${prefillSubject}. ` : '',
   );
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<string | null>(null);
   const [lastSummary, setLastSummary] = useState<{
     subject: string;
@@ -40,7 +44,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     }
   }, [prefillTopic, prefillSubject]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: FieldErrors = {};
 
@@ -65,32 +69,70 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     }
 
     setErrors(nextErrors);
+    setSubmitError(null);
 
-    if (Object.keys(nextErrors).length === 0) {
-      const summaryBody = [
-        `Name: ${trimmedName}`,
-        `Email: ${trimmedEmail}`,
-        `Travelling by: ${arrival}`,
-        `Topic: ${topic}`,
-        '',
-        trimmedMessage,
-      ].join('\n');
-      setLastSummary({
-        subject: `Galle Compass Enquiry: ${topic}`,
-        body: summaryBody,
+    if (Object.keys(nextErrors).length > 0) {
+      setConfirmation(null);
+      setLastSummary(null);
+      return;
+    }
+
+    const summaryBody = [
+      `Name: ${trimmedName}`,
+      `Email: ${trimmedEmail}`,
+      `Travelling by: ${arrival}`,
+      `Topic: ${topic}`,
+      '',
+      trimmedMessage,
+    ].join('\n');
+    const summarySubject = `Galle Compass Enquiry: ${topic}`;
+
+    setSubmitting(true);
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          arrival,
+          topic,
+          message: trimmedMessage,
+          _subject: summarySubject,
+        }),
       });
+
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null);
+        const apiError =
+          payload?.errors?.map((err: { message?: string }) => err.message).filter(Boolean).join(' ') ||
+          'Unable to send your enquiry right now. Please try again.';
+        throw new Error(apiError);
+      }
+
+      setLastSummary({ subject: summarySubject, body: summaryBody });
       setCopied(false);
       setConfirmation(
-        `Thank you, ${trimmedName}. Your ${topic.toLowerCase()} enquiry (${arrival}) has been validated in demo mode.`,
+        `Thank you, ${trimmedName}. Your ${topic.toLowerCase()} enquiry (${arrival}) has been sent.`,
       );
       setName('');
       setEmail('');
       setArrival('');
       setTopic('');
       setMessage('');
-    } else {
+    } catch (err) {
       setConfirmation(null);
-      setLastSummary(null);
+      setLastSummary({ subject: summarySubject, body: summaryBody });
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Network error while sending. Please try again or use your email app.',
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -108,13 +150,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <p className="font-body text-body-lg text-on-surface-variant">
               Ask the Galle Visitor Desk about stays, transport, beaches, or heritage walks.
             </p>
-
-            <div className="p-gutter-md bg-accent-container border border-accent/40 rounded-lg flex items-start gap-gutter-sm">
-              <Info className="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="font-body text-body-md text-on-accent-container">
-                Sample preview form: validates inputs locally without sending data.
-              </p>
-            </div>
 
             <div className="p-gutter-md bg-surface-card border border-outline-variant rounded-lg flex flex-col gap-gutter-xs">
               <div className="flex justify-between gap-gutter-sm font-body text-body-md text-on-surface-variant tabular-nums">
@@ -138,6 +173,26 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           <div className="lg:col-span-7">
+            {submitError && (
+              <div
+                role="alert"
+                className="panel-enter mb-gutter-lg p-gutter-md bg-error-container border border-error rounded-lg flex items-start gap-gutter-sm"
+              >
+                <AlertCircle
+                  className="w-5 h-5 text-error shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <div className="flex-1">
+                  <h2 className="font-label text-label-lg text-on-error-container">
+                    Could not send enquiry
+                  </h2>
+                  <p className="font-body text-body-md text-on-error-container">
+                    {submitError}
+                  </p>
+                </div>
+              </div>
+            )}
+
             {confirmation && (
               <div
                 role="status"
@@ -149,7 +204,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 />
                 <div className="flex-1">
                   <h2 className="font-label text-label-lg text-on-primary-container">
-                    Enquiry received (sample preview)
+                    Enquiry sent
                   </h2>
                   <p className="font-body text-body-md text-on-primary-container">
                     {confirmation}
@@ -359,10 +414,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <div className="flex items-center justify-end">
                 <button
                   type="submit"
-                  className="btn-smooth inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-95 hover:shadow-md cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  disabled={submitting}
+                  className="btn-smooth cta-primary-btn inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-label font-semibold text-label-lg disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
-                  <span>Send enquiry</span>
+                  <span>{submitting ? 'Sending…' : 'Send enquiry'}</span>
                 </button>
               </div>
             </form>
