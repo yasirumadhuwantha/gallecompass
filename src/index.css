@@ -604,3 +604,12 @@
 .leaflet-control-attribution a {
   color: var(--gc-primary) !important;
 }
+
+/* Hide scrollbars cleanly for mobile horizontal carousels & category chips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

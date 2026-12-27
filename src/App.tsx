@@ -11,6 +11,7 @@ import { DiningPage } from './pages/DiningPage';
 import { HomePage } from './pages/HomePage';
 import { HotelsPage } from './pages/HotelsPage';
 import { ListingDetailPage } from './pages/ListingDetailPage';
+import { MobileShell } from './mobile/MobileShell';
 import { StaffShell } from './staff/StaffShell';
 import { StaffStoreProvider } from './staff/staffStore';
 import { RoutePath } from './types';
@@ -201,17 +202,36 @@ export default function App() {
     (Boolean(window.electronAPI?.isDesktop) ||
       new URLSearchParams(window.location.search).get('mode') === 'staff');
 
+  const isMobileMode =
+    typeof window !== 'undefined' &&
+    !isStaffMode &&
+    (Boolean(
+      (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } })
+        .Capacitor?.isNativePlatform?.()
+    ) ||
+      new URLSearchParams(window.location.search).get('mode') === 'mobile');
+
   useEffect(() => {
     if (isStaffMode) {
       document.title = 'Galle Compass — Staff Management';
+    } else if (isMobileMode) {
+      document.title = 'Galle Compass — Visitor App';
     }
-  }, [isStaffMode]);
+  }, [isStaffMode, isMobileMode]);
 
   if (isStaffMode) {
     return (
       <StaffStoreProvider>
         <StaffShell theme={theme} onToggleTheme={toggleTheme} />
       </StaffStoreProvider>
+    );
+  }
+
+  if (isMobileMode) {
+    return (
+      <TripProvider>
+        <MobileShell theme={theme} onToggleTheme={toggleTheme} />
+      </TripProvider>
     );
   }
 

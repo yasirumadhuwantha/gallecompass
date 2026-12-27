@@ -3,6 +3,7 @@ build/
 dist/
 dist-desktop/
 dist-electron/
+dist-mobile/
 coverage/
 .DS_Store
 *.log

@@ -6,10 +6,11 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(({ command, mode }) => {
   const isDesktop = mode === 'desktop';
-  const outDir = isDesktop ? 'dist-desktop' : 'dist';
+  const isMobile = mode === 'mobile';
+  const outDir = isDesktop ? 'dist-desktop' : isMobile ? 'dist-mobile' : 'dist';
 
   return {
-    base: isDesktop ? './' : command === 'build' ? '/gallecompass/' : '/',
+    base: isDesktop || isMobile ? './' : command === 'build' ? '/gallecompass/' : '/',
     build: {
       outDir,
     },

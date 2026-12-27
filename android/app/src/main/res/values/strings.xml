@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Galle Compass</string>
+    <string name="title_activity_main">Galle Compass</string>
+    <string name="package_name">lk.gallecompass.visitor</string>
+    <string name="custom_url_scheme">lk.gallecompass.visitor</string>
+</resources>
