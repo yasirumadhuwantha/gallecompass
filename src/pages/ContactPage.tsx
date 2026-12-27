@@ -163,10 +163,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <div className="flex justify-between gap-gutter-sm font-body text-body-md text-on-surface-variant pt-1 border-t border-outline-variant">
                 <span>Email</span>
                 <a
-                  href="mailto:hello@gallecompass.lk?subject=Galle%20Compass%20Visitor%20Enquiry"
+                  href="mailto:gallcompass@gmail.com?subject=Galle%20Compass%20Visitor%20Enquiry"
                   className="text-primary hover:underline font-medium"
                 >
-                  hello@gallecompass.lk
+                  gallcompass@gmail.com
                 </a>
               </div>
             </div>
@@ -237,7 +237,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         )}
                       </button>
                       <a
-                        href={`mailto:hello@gallecompass.lk?subject=${encodeURIComponent(lastSummary.subject)}&body=${encodeURIComponent(lastSummary.body)}`}
+                        href={`mailto:gallcompass@gmail.com?subject=${encodeURIComponent(lastSummary.subject)}&body=${encodeURIComponent(lastSummary.body)}`}
                         className="btn-smooth inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full bg-primary text-on-primary font-label text-[12px] font-semibold"
                       >
                         <Mail className="w-3.5 h-3.5" aria-hidden="true" />
