@@ -1,0 +1,8 @@
+{
+  "appId": "lk.gallecompass.visitor",
+  "appName": "Galle Compass",
+  "webDir": "dist-mobile",
+  "android": {
+    "backgroundColor": "#161412"
+  }
+}
