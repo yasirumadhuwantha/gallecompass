@@ -1,14 +1,45 @@
 {
-  "name": "react-example",
+  "name": "galle-compass-staff",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Galle Compass — Management Staff Desktop Application",
+  "author": "Galle Compass Team",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "clean": "rm -rf dist dist-desktop dist-electron server.js",
+    "lint": "tsc --noEmit",
+    "desktop:dev": "concurrently -k \"vite --port=3000\" \"wait-on http://localhost:3000 && node electron/dev.cjs\"",
+    "desktop:pack": "vite build --mode desktop && electron-builder --win --dir",
+    "desktop:build": "vite build --mode desktop && electron-builder --win"
+  },
+  "build": {
+    "appId": "lk.gallecompass.staff",
+    "productName": "Galle Compass Staff",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist-desktop/**/*",
+      "electron/main.cjs",
+      "electron/preload.cjs",
+      "electron/icon.png",
+      "electron/icon.ico"
+    ],
+    "win": {
+      "icon": "electron/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -29,9 +60,13 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wait-on": "^9.5.1"
   }
 }

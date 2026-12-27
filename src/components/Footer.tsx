@@ -1,6 +1,6 @@
 import React from 'react';
-import { Compass } from 'lucide-react';
 import { RoutePath } from '../types';
+import { GalleLogo } from './GalleLogo';
 
 interface FooterProps {
   onNavigate: (route: RoutePath) => void;
@@ -15,8 +15,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           onClick={() => onNavigate({ page: 'home' })}
           className="group flex items-center gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full text-left"
         >
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/15 border border-primary/35 text-primary transition-transform duration-500 group-hover:rotate-45">
-            <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center justify-center w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <GalleLogo className="w-8 h-8" />
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-headline font-semibold text-[14px] tracking-[0.14em] uppercase">

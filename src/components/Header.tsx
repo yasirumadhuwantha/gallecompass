@@ -1,7 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  Compass,
   Heart,
   Map as MapIcon,
   Menu,
@@ -10,6 +9,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
+import { GalleLogo } from './GalleLogo';
 import { useTrip } from '../context/TripContext';
 import { RoutePath } from '../types';
 
@@ -114,8 +114,8 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => handleNav({ page: 'home' })}
           className="group btn-smooth inline-flex items-center gap-3 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full cursor-pointer whitespace-nowrap shrink-0 text-left"
         >
-          <span className="inline-flex items-center justify-center w-[38px] h-[38px] rounded-full bg-primary/15 border border-primary/40 text-primary shrink-0 transition-transform duration-500 group-hover:rotate-45">
-            <Compass className="w-[20px] h-[20px]" aria-hidden="true" />
+          <span className="inline-flex items-center justify-center w-[40px] h-[40px] shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <GalleLogo className="w-[36px] h-[36px]" />
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-headline font-semibold text-[16px] md:text-[17px] tracking-[0.14em] text-on-surface uppercase">

@@ -11,6 +11,8 @@ import { DiningPage } from './pages/DiningPage';
 import { HomePage } from './pages/HomePage';
 import { HotelsPage } from './pages/HotelsPage';
 import { ListingDetailPage } from './pages/ListingDetailPage';
+import { StaffShell } from './staff/StaffShell';
+import { StaffStoreProvider } from './staff/staffStore';
 import { RoutePath } from './types';
 
 function parseHashRoute(): RoutePath {
@@ -57,27 +59,15 @@ function getInitialTheme(): 'dark' | 'light' {
   return 'dark';
 }
 
-function AppContent() {
+function AppContent({
+  theme,
+  toggleTheme,
+}: {
+  theme: 'dark' | 'light';
+  toggleTheme: () => void;
+}) {
   const [route, setRoute] = useState<RoutePath>(() => parseHashRoute());
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => getInitialTheme());
   const { toastMessage } = useTrip();
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem('galle-compass-theme', theme);
-    } catch {
-      // ignore storage errors
-    }
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#0A1417' : '#F2F6F5');
-    }
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
 
   const navigate = useCallback((nextRoute: RoutePath) => {
     setRoute(nextRoute);
@@ -187,9 +177,47 @@ function AppContent() {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => getInitialTheme());
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('galle-compass-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#161412' : '#F5F0E8');
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  const isStaffMode =
+    typeof window !== 'undefined' &&
+    (Boolean(window.electronAPI?.isDesktop) ||
+      new URLSearchParams(window.location.search).get('mode') === 'staff');
+
+  useEffect(() => {
+    if (isStaffMode) {
+      document.title = 'Galle Compass — Staff Management';
+    }
+  }, [isStaffMode]);
+
+  if (isStaffMode) {
+    return (
+      <StaffStoreProvider>
+        <StaffShell theme={theme} onToggleTheme={toggleTheme} />
+      </StaffStoreProvider>
+    );
+  }
+
   return (
     <TripProvider>
-      <AppContent />
+      <AppContent theme={theme} toggleTheme={toggleTheme} />
     </TripProvider>
   );
 }
