@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ExternalLink, Heart, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, CheckCircle2, ExternalLink, Heart, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTrip } from '../context/TripContext';
 import { buildGoogleMapsDirectionsUrl, getListingById } from '../data/galleData';
@@ -21,7 +21,13 @@ export function MobileTripTab({ onSelectPlace, onGoExplore }: MobileTripTabProps
     <div className="space-y-4 px-5 pb-8 pt-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-on-surface">My Galle Trip</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-bold text-on-surface">My Galle Trip</h1>
+            <span className="inline-flex items-center gap-1 rounded-full bg-accent/15 px-2.5 py-0.5 text-[10px] font-bold text-accent">
+              <CheckCircle2 className="h-3 w-3" />
+              Offline Saved
+            </span>
+          </div>
           <p className="text-xs text-on-surface-variant">
             {items.length} saved {items.length === 1 ? 'stop' : 'stops'} across 2 days
           </p>

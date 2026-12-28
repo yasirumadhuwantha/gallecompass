@@ -7,19 +7,33 @@ import {
   Moon,
   Search,
   Sun,
+  User,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
 import { GalleLogo } from '../components/GalleLogo';
 import { useTrip } from '../context/TripContext';
 import { Itinerary, Listing } from '../types';
+import { MobileAuthSheet, VisitorProfile } from './MobileAuthSheet';
 import { MobileDiscoverTab } from './MobileDiscoverTab';
 import { MobileExploreTab } from './MobileExploreTab';
 import { MobileGuideTab } from './MobileGuideTab';
 import { MobileMapTab } from './MobileMapTab';
 import { MobilePlaceSheet } from './MobilePlaceSheet';
+import { MobileSplash } from './MobileSplash';
 import { MobileTripTab } from './MobileTripTab';
 import { MobileTab } from './mobileTypes';
+
+const VISITOR_STORAGE_KEY = 'galle-compass-visitor-profile-v1';
+
+function loadVisitorProfile(): VisitorProfile | null {
+  try {
+    const raw = localStorage.getItem(VISITOR_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as VisitorProfile) : null;
+  } catch {
+    return null;
+  }
+}
 
 interface MobileShellProps {
   theme: 'dark' | 'light';
@@ -45,6 +59,24 @@ export function MobileShell({ theme, onToggleTheme }: MobileShellProps) {
   const [selectedPlace, setSelectedPlace] = useState<Listing | null>(null);
   const [activeItinerary, setActiveItinerary] = useState<Itinerary | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
+  const [visitor, setVisitor] = useState<VisitorProfile | null>(() =>
+    loadVisitorProfile()
+  );
+  const [authOpen, setAuthOpen] = useState(() => {
+    const saved = loadVisitorProfile();
+    return !saved || saved.isGuest;
+  });
+
+  const handleAuthSuccess = (profile: VisitorProfile) => {
+    setVisitor(profile);
+    try {
+      localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(profile));
+    } catch {
+      // ignore storage errors
+    }
+    setAuthOpen(false);
+  };
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-surface text-on-surface">
@@ -212,23 +244,42 @@ export function MobileShell({ theme, onToggleTheme }: MobileShellProps) {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface py-2.5 text-xs font-semibold text-on-surface cursor-pointer"
-            >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="h-4 w-4 text-primary" />
-                  Switch to Light Theme
-                </>
-              ) : (
-                <>
-                  <Moon className="h-4 w-4 text-primary" />
-                  Switch to Dark Theme
-                </>
-              )}
-            </button>
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setAuthOpen(true);
+                }}
+                className="flex min-h-[44px] w-full items-center justify-between rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-xs font-semibold text-on-surface cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <User className="h-4 w-4 text-primary" />
+                  {visitor && !visitor.isGuest ? visitor.name : 'Visitor Sign In'}
+                </span>
+                <span className="text-[11px] text-primary">
+                  {visitor && !visitor.isGuest ? 'Account' : 'Guest'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface py-2.5 text-xs font-semibold text-on-surface cursor-pointer"
+              >
+                {theme === 'dark' ? (
+                  <>
+                    <Sun className="h-4 w-4 text-primary" />
+                    Switch to Light Theme
+                  </>
+                ) : (
+                  <>
+                    <Moon className="h-4 w-4 text-primary" />
+                    Switch to Dark Theme
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -237,9 +288,22 @@ export function MobileShell({ theme, onToggleTheme }: MobileShellProps) {
       {selectedPlace && (
         <MobilePlaceSheet
           listing={selectedPlace}
+          visitorName={visitor && !visitor.isGuest ? visitor.name : undefined}
           onClose={() => setSelectedPlace(null)}
         />
       )}
+
+      {/* Visitor Login / Register Sheet */}
+      {authOpen && (
+        <MobileAuthSheet
+          currentUser={visitor}
+          onAuthSuccess={handleAuthSuccess}
+          onClose={() => setAuthOpen(false)}
+        />
+      )}
+
+      {/* Mobile Splash Screen */}
+      {showSplash && <MobileSplash onFinish={() => setShowSplash(false)} />}
 
       {/* Mobile Toast */}
       {toastMessage && !selectedPlace && (
