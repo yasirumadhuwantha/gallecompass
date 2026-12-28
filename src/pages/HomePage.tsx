@@ -6,11 +6,14 @@ import {
   Car,
   Clock,
   Compass,
+  Download,
   Landmark,
   MapPin,
+  Monitor,
   Plus,
   Route,
   Search,
+  Smartphone,
   Sparkles,
   Star,
   TrainFront,
@@ -794,6 +797,111 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* Companion Apps Showcase & Download Section */}
+      <section className="max-w-[1320px] mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl pt-section pb-6">
+        <Reveal variant="fade-up">
+          <div className="rounded-xl border border-outline-variant bg-surface-card p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="font-label text-[11px] uppercase tracking-[0.18em] text-primary block">
+                Mobile &amp; Desktop Apps
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                Take Galle Compass With You
+              </h2>
+              <p className="font-body text-body-md text-on-surface-variant max-w-2xl leading-relaxed">
+                Explore UNESCO Galle Fort on the move with our dedicated Android Visitor App—featuring offline saved Day 1 / Day 2 trips, an interactive OpenStreetMap pin explorer, near-me sorting, and instant LKR currency conversion. Management staff can also run the standalone Windows desktop app.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs text-on-surface-variant">
+                <div className="flex items-center gap-2.5 rounded-lg bg-surface-container-low px-3.5 py-2.5 border border-outline-variant">
+                  <Smartphone className="w-4 h-4 text-primary shrink-0" />
+                  <span>Offline-ready Day 1 / Day 2 Trip Planner</span>
+                </div>
+                <div className="flex items-center gap-2.5 rounded-lg bg-surface-container-low px-3.5 py-2.5 border border-outline-variant">
+                  <MapPin className="w-4 h-4 text-primary shrink-0" />
+                  <span>Interactive Fort Map &amp; Near-Me Filter</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href="https://github.com/yasirumadhuwantha/gallecompass/releases/latest/download/Galle-Compass-Visitor-1.0.0.apk"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-smooth inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label font-semibold text-sm shadow-lg"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  Download Android App (.apk)
+                </a>
+
+                <a
+                  href="https://github.com/yasirumadhuwantha/gallecompass/releases/latest/download/Galle-Compass-Staff-1.0.0.exe"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-smooth inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full border border-outline bg-surface hover:border-primary/60 text-on-surface font-label font-medium text-sm"
+                >
+                  <Monitor className="w-4 h-4 text-primary" aria-hidden="true" />
+                  Staff Desktop (.exe)
+                </a>
+
+                <a
+                  href="https://github.com/yasirumadhuwantha/gallecompass/releases/latest"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-label text-xs font-medium text-primary hover:underline px-2"
+                >
+                  View Release Notes →
+                </a>
+              </div>
+            </div>
+
+            {/* Compact Phone Preview Mockup */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="w-full max-w-[290px] rounded-[24px] border-2 border-outline bg-surface p-3.5 shadow-2xl space-y-3">
+                <div className="flex items-center justify-between px-1">
+                  <span className="font-headline text-[11px] font-bold tracking-[0.14em] uppercase text-on-surface">
+                    Galle Compass
+                  </span>
+                  <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-[10px] font-bold text-primary">
+                    Android APK v1.0
+                  </span>
+                </div>
+
+                <div className="relative h-36 overflow-hidden rounded-[12px] border border-outline-variant">
+                  <SafeImage
+                    src={IMAGES.lighthouseReal}
+                    alt="Galle Lighthouse mobile preview"
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#E6A93B]">
+                      UNESCO Fort · 5 min walk
+                    </div>
+                    <div className="text-sm font-bold">Galle Fort Lighthouse</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
+                  <div className="rounded-[10px] bg-surface-card border border-outline-variant p-2">
+                    <div className="font-bold text-primary">20</div>
+                    <div className="text-on-surface-variant text-[10px]">Places</div>
+                  </div>
+                  <div className="rounded-[10px] bg-surface-card border border-outline-variant p-2">
+                    <div className="font-bold text-primary">3</div>
+                    <div className="text-on-surface-variant text-[10px]">Routes</div>
+                  </div>
+                  <div className="rounded-[10px] bg-surface-card border border-outline-variant p-2">
+                    <div className="font-bold text-primary">Offline</div>
+                    <div className="text-on-surface-variant text-[10px]">My Trip</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
     </main>
   );
